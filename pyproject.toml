@@ -1,0 +1,93 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crawlerai"
+version = "0.1.0"
+description = "High-performance async web crawler with FastAPI and Celery"
+authors = [{name = "Stephen Estrada", email = "stephen@example.com"}]
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "celery[redis]>=5.3.0",
+    "redis>=5.0.0",
+    "aiohttp>=3.9.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "pydantic>=2.5.0",
+    "python-multipart>=0.0.6",  # For form data
+    "click>=8.1.0",  # For CLI
+    "rich>=13.0.0",  # For beautiful CLI output
+    "httpx>=0.25.0",  # Alternative HTTP client
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+    "pre-commit>=3.5.0",
+]
+
+[project.scripts]
+crawlerai = "crawlerai.cli:main"
+crawl = "crawlerai.cli:crawl_command"
+
+[project.urls]
+Homepage = "https://github.com/stephenestrada/crawlerai"
+Repository = "https://github.com/stephenestrada/crawlerai"
+Issues = "https://github.com/stephenestrada/crawlerai/issues"
+
+[tool.hatch.version]
+path = "crawlerai/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["crawlerai"]
+
+[tool.black]
+target-version = ["py39"]
+line-length = 88
+
+[tool.ruff]
+target-version = "py39"
+line-length = 88
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+ignore = [
+    "E501",  # line too long, handled by black
+    "B008",  # do not perform function calls in argument defaults
+]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
